@@ -1,0 +1,20 @@
+# Core ML
+scikit-learn
+joblib
+pandas
+numpy
+
+# NLP / Transformers
+transformers
+datasets
+torch
+sentencepiece
+
+# Translation
+googletrans==4.0.0-rc1
+
+# Explainable AI
+shap
+
+# Flask (for API / web app)
+flask

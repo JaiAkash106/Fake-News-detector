@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            
+            /* Static gradient like your reference */
+            background: linear-gradient(135deg, #6767b6 0%, #d4872d 40%, #e6ac85 100%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            width: 650px;
+            max-width: 95%; /* Added to improve responsiveness */
+            background: rgba(255, 255, 255, 0.3); /* Semi-transparent white background */
+            backdrop-filter: blur(10px); /* The main glass effect */
+            -webkit-backdrop-filter: blur(10px); /* For Safari support */
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); /* Stronger shadow for depth */
+            border: 1px solid rgba(255, 255, 255, 0.18); /* Subtle border */
+            text-align: center;
+            color: #1a1a1a;
+        }
+
+        h1 {
+            color: #1a1a1a;
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        textarea {
+            width: calc(100% - 40px);
+            height: 160px;
+            padding: 14px;
+            font-size: 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2); /* Lighter border for glass effect */
+            background: rgba(255, 255, 255, 0.3); /* Consistent transparent background */
+            color: #000;
+            resize: none;
+            margin-top: 15px;
+            margin-bottom: 25px;
+            outline: none;
+            transition: border 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        /* Placeholder styling for better visibility with glass effect */
+        textarea::placeholder {
+            color: rgba(0, 0, 0, 0.5); 
+        }
+
+        textarea:focus {
+            border-color: rgba(0, 0, 0, 0.3); /* darker border on focus */
+            box-shadow: 0 0 8px rgba(0,0,0,0.3);
+        }
+
+        button {
+            background: #000000;
+            color: #fff;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+            background: #333;
+        }
+
+        .note,
+        .features {
+            background: rgba(255, 255, 255, 0.2); /* Semi-transparent background for inner sections */
+            backdrop-filter: blur(5px); /* Optional: slight blur on inner sections */
+            -webkit-backdrop-filter: blur(5px); /* For Safari */
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle inner border */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Lighter shadow for inner elements */
+            padding: 18px; /* Increased padding */
+        }
+        
+        .note {
+            margin-top: 20px;
+            font-size: 0.95rem;
+            color: #1a1a1a;
+            text-align: left;
+        }
+        
+        .note p {
+            margin: 0;
+        }
+
+        .features {
+            margin-top: 25px;
+            text-align: left;
+            font-size: 0.95rem;
+            color: #1a1a1a;
+        }
+        
+        .features h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #000;
+            font-weight: 600;
+        }
+
+        .features ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .features li {
+            margin-bottom: 10px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📰 Fake News Detection</h1>
+        <form action="/predict" method="POST">
+            <textarea name="news" placeholder="Paste your news article here (any language supported!)..." required></textarea>
+            <br>
+            <button type="submit">Detect Fake News</button>
+        </form>
+
+        <div class="note">
+            <p><b>Note:</b> You can paste news in <i>any language</i>. Our system will automatically translate it into English before prediction.</p>
+        </div>
+
+        <div class="features">
+            <h3>✨ Features</h3>
+            <ul>
+                <li>🌍 <b>Multi-language Support</b> – Detect fake news in English, Hindi, Tamil, French, and more.</li>
+                <li>🔎 <b>Explainable AI</b> – See which words influenced the prediction with inline color highlights.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
